@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Escoba de cerda suave"><rect width="300" height="300" rx="24" fill="#d9f2ea"/><ellipse cx="150" cy="268" rx="80" ry="9" fill="#000" opacity=".08"/>
-<g transform="rotate(18 150 150)">
-<rect x="144" y="26" width="12" height="160" rx="6" fill="#14473f"/>
-<rect x="136" y="178" width="28" height="22" rx="6" fill="#2fa08a"/>
-<path d="M100 198h100l16 66H84z" fill="#f2b84b"/>
-<path d="M112 206l-6 54M128 206l-3 54M144 206v54M160 206v54M176 206l3 54M192 206l6 54" stroke="#c8902a" stroke-width="3" stroke-linecap="round"/>
-</g>
-<path d="M228 66l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fff" opacity=".9"/><path d="M70 90l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff" opacity=".8"/></svg>
