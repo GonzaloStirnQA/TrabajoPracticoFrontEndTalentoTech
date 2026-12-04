@@ -42,7 +42,7 @@
     "descripcion": "Cerda suave para barrer interiores sin rayar. Mango resistente.",
     "precio": 3500,
     "imagen": "assets/img/escoba.png",
-    "alt": "Ilustración de una escoba de cerda suave"
+    "alt": "Foto de una escoba de cerda suave"
   },
   {
     "id": 6,
@@ -51,7 +51,7 @@
     "descripcion": "Absorbe bien y se escurre fácil. Ideal para usar con nuestro limpiador de pisos.",
     "precio": 4200,
     "imagen": "assets/img/trapeador.png",
-    "alt": "Ilustración de un trapeador de microfibra"
+    "alt": "Foto de un trapeador de microfibra"
   },
   {
     "id": 7,
@@ -60,7 +60,7 @@
     "descripcion": "Absorbentes y resistentes, para secar y limpiar mesadas y vajilla.",
     "precio": 1500,
     "imagen": "assets/img/rejilla.png",
-    "alt": "Ilustración de una rejilla de algodón"
+    "alt": "Foto de una rejilla de algodón"
   },
   {
     "id": 8,
@@ -69,7 +69,7 @@
     "descripcion": "Lado suave para la vajilla y lado fibra para la suciedad difícil.",
     "precio": 1200,
     "imagen": "assets/img/esponja.png",
-    "alt": "Ilustración de una esponja multiuso"
+    "alt": "Foto de una esponja multiuso"
   },
   {
     "id": 9,
@@ -78,7 +78,7 @@
     "descripcion": "Protegen tus manos al limpiar. Cómodos y resistentes.",
     "precio": 1600,
     "imagen": "assets/img/guantes.png",
-    "alt": "Ilustración de guantes de limpieza amarillos"
+    "alt": "Foto de guantes de limpieza amarillos"
   },
   {
     "id": 10,
@@ -87,6 +87,6 @@
     "descripcion": "Balde resistente con manija, para fregar y enjuagar.",
     "precio": 5500,
     "imagen": "assets/img/balde.png",
-    "alt": "Ilustración de un balde azul de 10 litros"
+    "alt": "Foto de un balde de 10 litros"
   }
 ]
