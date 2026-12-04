@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Rejillas de algodón"><rect width="300" height="300" rx="24" fill="#fdf0d3"/><ellipse cx="150" cy="268" rx="80" ry="9" fill="#000" opacity=".08"/>
+<rect x="66" y="78" width="168" height="144" rx="12" fill="#f2b84b"/>
+<g stroke="#fff" stroke-width="5" opacity=".75">
+<path d="M66 114h168M66 150h168M66 186h168M102 78v144M138 78v144M174 78v144M210 78v144"/>
+</g>
+<rect x="66" y="78" width="168" height="144" rx="12" fill="none" stroke="#c8902a" stroke-width="5"/>
+<path d="M228 66l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fff" opacity=".9"/><path d="M70 90l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff" opacity=".8"/></svg>

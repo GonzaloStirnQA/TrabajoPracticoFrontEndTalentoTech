@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Esponja multiuso"><rect width="300" height="300" rx="24" fill="#ece6fa"/><ellipse cx="150" cy="268" rx="80" ry="9" fill="#000" opacity=".08"/>
+<rect x="62" y="110" width="176" height="96" rx="20" fill="#f7d154"/>
+<rect x="62" y="170" width="176" height="46" rx="16" fill="#2fa08a"/>
+<g fill="#d9ae2a"><circle cx="96" cy="136" r="7"/><circle cx="140" cy="128" r="6"/><circle cx="184" cy="140" r="8"/><circle cx="212" cy="122" r="5"/><circle cx="118" cy="154" r="5"/><circle cx="166" cy="156" r="6"/></g>
+<g stroke="#14473f" stroke-width="3" opacity=".35" stroke-linecap="round"><path d="M84 190h20M120 198h20M158 190h20M196 198h20"/></g>
+<path d="M228 66l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fff" opacity=".9"/><path d="M70 90l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff" opacity=".8"/></svg>

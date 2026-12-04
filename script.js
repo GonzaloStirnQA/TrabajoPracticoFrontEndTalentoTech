@@ -3,6 +3,8 @@
 /* =========================================================
    Lo de Liam - script.js
    - Fetch de productos desde una API REST (JSON)
+   - Filtro por categoría y buscador de productos
+   - Modo oscuro (se recuerda con localStorage)
    - Carrito de compras con localStorage
    - Validación del formulario de contacto + envío a Formspree
    ========================================================= */
@@ -10,9 +12,12 @@
 // Si más adelante querés usar una API pública, cambiá solo esta URL.
 const API_URL = "productos.json";
 const CARRITO_KEY = "lodeliam_carrito";
+const TEMA_KEY = "lodeliam_tema";
 const MAX_CANTIDAD = 99;
 
 let productos = [];
+let filtroCategoria = "Todos";
+let textoBusqueda = "";
 let carrito = cargarCarrito();
 
 const $ = (selector) => document.querySelector(selector);
@@ -35,6 +40,15 @@ function escapar(texto) {
     '"': "&quot;",
     "'": "&#39;",
   })[c]);
+}
+
+// Quita tildes y mayúsculas para que "limon" encuentre "Limón".
+function normalizarTexto(texto) {
+  return String(texto)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
 }
 
 function mismoId(a, b) {
@@ -72,6 +86,8 @@ async function cargarProductos() {
     productos = lista.map(normalizarProducto);
 
     estado.textContent = "";
+    renderFiltros();
+    $("#productos-herramientas").hidden = false;
     renderProductos();
   } catch (error) {
     console.error("No se pudieron cargar los productos:", error);
@@ -82,8 +98,52 @@ async function cargarProductos() {
   }
 }
 
+function productosFiltrados() {
+  const busqueda = normalizarTexto(textoBusqueda);
+  return productos.filter((p) => {
+    const coincideCategoria = filtroCategoria === "Todos" || p.categoria === filtroCategoria;
+    const coincideTexto =
+      !busqueda || normalizarTexto(`${p.nombre} ${p.descripcion} ${p.categoria}`).includes(busqueda);
+    return coincideCategoria && coincideTexto;
+  });
+}
+
+function renderFiltros() {
+  const categorias = ["Todos", ...new Set(productos.map((p) => p.categoria).filter(Boolean))];
+  $("#filtros-categorias").innerHTML = categorias
+    .map(
+      (cat) => `
+      <button type="button" class="filtro${cat === filtroCategoria ? " is-active" : ""}"
+              data-categoria="${escapar(cat)}" aria-pressed="${cat === filtroCategoria}">${escapar(cat)}</button>`
+    )
+    .join("");
+}
+
+function marcarFiltroActivo() {
+  document.querySelectorAll("#filtros-categorias .filtro").forEach((boton) => {
+    const activo = boton.dataset.categoria === filtroCategoria;
+    boton.classList.toggle("is-active", activo);
+    boton.setAttribute("aria-pressed", String(activo));
+  });
+}
+
 function renderProductos() {
-  $("#lista-productos").innerHTML = productos
+  const lista = productosFiltrados();
+  const contenedor = $("#lista-productos");
+  const resultado = $("#productos-resultado");
+
+  if (lista.length === 0) {
+    resultado.textContent = "No encontramos productos con esos filtros.";
+    contenedor.innerHTML = `
+      <p class="productos__vacio">
+        No encontramos productos con esos filtros.
+        <button type="button" class="btn btn-outline-secondary btn-sm ms-2" id="btn-limpiar">Limpiar filtros</button>
+      </p>`;
+    return;
+  }
+
+  resultado.textContent = `Mostrando ${lista.length} ${lista.length === 1 ? "producto" : "productos"}`;
+  contenedor.innerHTML = lista
     .map(
       (p) => `
       <article class="producto">
@@ -101,7 +161,29 @@ function renderProductos() {
     .join("");
 }
 
+$("#filtros-categorias").addEventListener("click", (evento) => {
+  const boton = evento.target.closest("button[data-categoria]");
+  if (!boton) return;
+  filtroCategoria = boton.dataset.categoria;
+  marcarFiltroActivo();
+  renderProductos();
+});
+
+$("#buscador").addEventListener("input", (evento) => {
+  textoBusqueda = evento.target.value;
+  renderProductos();
+});
+
 $("#lista-productos").addEventListener("click", (evento) => {
+  if (evento.target.closest("#btn-limpiar")) {
+    filtroCategoria = "Todos";
+    textoBusqueda = "";
+    $("#buscador").value = "";
+    marcarFiltroActivo();
+    renderProductos();
+    return;
+  }
+
   const boton = evento.target.closest("button[data-id]");
   if (boton) {
     agregarAlCarrito(boton.dataset.id);
@@ -275,6 +357,28 @@ function mostrarToast(mensaje) {
   bootstrap.Toast.getOrCreateInstance($("#toast-carrito"), { delay: 2500 }).show();
 }
 
+/* ---------- Modo oscuro ---------- */
+
+function aplicarTema(tema, guardar) {
+  const oscuro = tema === "dark";
+  document.documentElement.setAttribute("data-bs-theme", tema);
+  $("#btn-tema").setAttribute("aria-pressed", String(oscuro));
+  $("#btn-tema-icono").textContent = oscuro ? "☀" : "☾";
+
+  if (guardar) {
+    try {
+      localStorage.setItem(TEMA_KEY, tema);
+    } catch (error) {
+      console.warn("No se pudo guardar el tema:", error);
+    }
+  }
+}
+
+$("#btn-tema").addEventListener("click", () => {
+  const actual = document.documentElement.getAttribute("data-bs-theme");
+  aplicarTema(actual === "dark" ? "light" : "dark", true);
+});
+
 /* ---------- Menú: cerrar al tocar una opción (celular) ---------- */
 
 document.querySelectorAll(".navbar-nav .nav-link").forEach((enlace) => {
@@ -362,5 +466,6 @@ form.addEventListener("submit", async (evento) => {
 
 /* ---------- Inicio ---------- */
 
+aplicarTema(document.documentElement.getAttribute("data-bs-theme") === "dark" ? "dark" : "light", false);
 renderCarrito();
 cargarProductos();

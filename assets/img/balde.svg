@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Balde de 10 litros"><rect width="300" height="300" rx="24" fill="#e3f1fc"/><ellipse cx="150" cy="268" rx="80" ry="9" fill="#000" opacity=".08"/>
+<path d="M96 100Q150 14 204 100" fill="none" stroke="#14473f" stroke-width="7" stroke-linecap="round"/>
+<path d="M82 96h136l-18 150q-2 14-16 14h-68q-14 0-16-14z" fill="#5aa9e6"/>
+<rect x="76" y="88" width="148" height="16" rx="8" fill="#3d8bc9"/>
+<path d="M150 140c11 16 18 25 18 36a18 18 0 0 1-36 0c0-11 7-20 18-36z" fill="#fff" opacity=".92"/>
+<path d="M228 66l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fff" opacity=".9"/><path d="M70 90l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff" opacity=".8"/></svg>

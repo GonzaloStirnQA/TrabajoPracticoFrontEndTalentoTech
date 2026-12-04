@@ -20,7 +20,7 @@
   {
     "id": 3,
     "nombre": "Limpiador de pisos",
-    "categoria": "Hogar",
+    "categoria": "Pisos",
     "descripcion": "Deja los pisos brillantes y con una fragancia fresca que dura.",
     "precio": 2200,
     "imagen": "assets/img/piso.png",
@@ -34,5 +34,59 @@
     "precio": 3100,
     "imagen": "assets/img/desengrasante.png",
     "alt": "Botella de desengrasante Lo de Liam junto a un limón"
+  },
+  {
+    "id": 5,
+    "nombre": "Escoba de cerda suave",
+    "categoria": "Pisos",
+    "descripcion": "Cerda suave para barrer interiores sin rayar. Mango resistente.",
+    "precio": 3500,
+    "imagen": "assets/img/escoba.svg",
+    "alt": "Ilustración de una escoba de cerda suave"
+  },
+  {
+    "id": 6,
+    "nombre": "Trapeador de microfibra",
+    "categoria": "Pisos",
+    "descripcion": "Absorbe bien y se escurre fácil. Ideal para usar con nuestro limpiador de pisos.",
+    "precio": 4200,
+    "imagen": "assets/img/trapeador.svg",
+    "alt": "Ilustración de un trapeador de microfibra"
+  },
+  {
+    "id": 7,
+    "nombre": "Rejillas de algodón (pack x3)",
+    "categoria": "Cocina",
+    "descripcion": "Absorbentes y resistentes, para secar y limpiar mesadas y vajilla.",
+    "precio": 1500,
+    "imagen": "assets/img/rejilla.svg",
+    "alt": "Ilustración de una rejilla de algodón"
+  },
+  {
+    "id": 8,
+    "nombre": "Esponja multiuso (pack x3)",
+    "categoria": "Cocina",
+    "descripcion": "Lado suave para la vajilla y lado fibra para la suciedad difícil.",
+    "precio": 1200,
+    "imagen": "assets/img/esponja.svg",
+    "alt": "Ilustración de una esponja multiuso"
+  },
+  {
+    "id": 9,
+    "nombre": "Guantes de limpieza",
+    "categoria": "Accesorios",
+    "descripcion": "Protegen tus manos al limpiar. Cómodos y resistentes.",
+    "precio": 1600,
+    "imagen": "assets/img/guantes.svg",
+    "alt": "Ilustración de guantes de limpieza amarillos"
+  },
+  {
+    "id": 10,
+    "nombre": "Balde de 10 litros",
+    "categoria": "Accesorios",
+    "descripcion": "Balde resistente con manija, para fregar y enjuagar.",
+    "precio": 5500,
+    "imagen": "assets/img/balde.svg",
+    "alt": "Ilustración de un balde azul de 10 litros"
   }
 ]
