@@ -32,6 +32,3 @@ Proyecto final de Front End (Talento Tech).
 └── assets/img/   (logo e imágenes de productos)
 ```
 
-## Cómo probarlo en tu computadora
-
-Como la página usa `fetch`, no funciona abriendo `index.html` con doble clic. Hay que servirla con un servidor local, por ejemplo con la extensión **Live Server** de VS Code, o verla directamente en GitHub Pages.
