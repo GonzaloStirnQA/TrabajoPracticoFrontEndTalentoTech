@@ -3,97 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Lo de Liam: productos de limpieza hechos en familia.">
+
+  <!-- SEO -->
   <title>Lo de Liam | Productos de limpieza hechos en familia</title>
+  <meta name="description" content="Lo de Liam: detergente, lavandina, limpiador de pisos y desengrasante hechos en familia. Armá tu pedido online y recibilo en tu casa.">
+  <meta name="keywords" content="productos de limpieza, detergente, lavandina, limpiador de pisos, desengrasante, emprendimiento familiar">
+  <meta name="author" content="Gonzalo Stirn">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#2fa08a">
+  <link rel="canonical" href="https://gonzalostirnqa.github.io/TrabajoPracticoFrontEndTalentoTech/">
+
+  <!-- Open Graph / redes sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Lo de Liam | Productos de limpieza hechos en familia">
+  <meta property="og:description" content="Productos de limpieza hechos en familia. Armá tu pedido online.">
+  <meta property="og:url" content="https://gonzalostirnqa.github.io/TrabajoPracticoFrontEndTalentoTech/">
+  <meta property="og:image" content="https://gonzalostirnqa.github.io/TrabajoPracticoFrontEndTalentoTech/assets/img/logo.png">
+  <meta name="twitter:card" content="summary">
+
   <link rel="icon" href="assets/img/logo.png">
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+
+  <!-- Estilos propios (van después de Bootstrap para poder personalizarlo) -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <header class="header">
-    <a href="index.html" class="header__logo">
-      <img src="assets/img/logo.png" alt="Logo de Lo de Liam">
-    </a>
+  <a class="visually-hidden-focusable skip-link" href="#contenido">Saltar al contenido</a>
 
-    <button class="nav__toggle" id="nav-toggle" type="button"
-            aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">☰</button>
+  <header class="header sticky-top">
+    <nav class="navbar navbar-expand-md" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="#inicio">
+          <img src="assets/img/logo.png" alt="Lo de Liam, productos de limpieza hechos en familia">
+        </a>
 
-    <nav class="nav" id="nav-menu" aria-label="Navegación principal">
-      <ul class="nav__list">
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#productos">Productos</a></li>
-        <li><a href="#resenas">Reseñas</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
+        <div class="navbar-acciones ms-auto ms-md-0 order-2">
+          <button class="btn btn-liam btn-sm" type="button"
+                  data-bs-toggle="offcanvas" data-bs-target="#carrito" aria-controls="carrito">
+            <span aria-hidden="true">🛒</span>
+            <span class="d-none d-sm-inline">Carrito</span>
+            <span class="badge rounded-pill text-bg-light" id="carrito-contador">0</span>
+            <span class="visually-hidden">productos en el carrito</span>
+          </button>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#menu-principal" aria-controls="menu-principal"
+                  aria-expanded="false" aria-label="Abrir o cerrar el menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-3 order-md-1" id="menu-principal">
+          <ul class="navbar-nav ms-md-auto">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#resenas">Reseñas</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
     </nav>
   </header>
 
-  <main>
-    <section class="hero" id="inicio">
+  <main id="contenido" tabindex="-1">
+
+    <section class="hero" id="inicio" aria-labelledby="titulo-hero">
       <div class="hero__text">
-        <h1>Limpieza que se hace en casa, para tu casa</h1>
+        <h1 id="titulo-hero">Limpieza que se hace en casa, para tu casa</h1>
         <p>En Lo de Liam preparamos productos de limpieza en familia, con cuidado y a buen precio.</p>
-        <a class="btn" href="#productos">Ver productos</a>
+        <a class="btn btn-liam btn-lg" href="#productos">Ver productos</a>
       </div>
-      <img class="hero__img" src="assets/img/logo.png" alt="Gota de agua con hojas, símbolo de Lo de Liam">
+      <img class="hero__img" src="assets/img/logo.png" alt="Gota de agua con hojas, símbolo de Lo de Liam" width="320" height="320">
     </section>
 
-    <section class="productos" id="productos">
-      <h2>Nuestros productos</h2>
+    <section class="productos" id="productos" aria-labelledby="titulo-productos">
+      <h2 class="section-title" id="titulo-productos">Nuestros productos</h2>
       <p class="section__intro">Todo lo que necesitás para dejar la casa impecable.</p>
 
-      <div class="cards">
-        <article class="card">
-          <img src="assets/img/detergente.png" alt="Botella de detergente">
-          <div class="card__body">
-            <span class="card__tag">Cocina</span>
-            <h3>Detergente concentrado</h3>
-            <p>Saca la grasa sin esfuerzo y rinde más. Aroma suave a limón.</p>
-            <p class="card__price">$ 2.500</p>
-            <button class="btn btn--small" type="button">Agregar al carrito</button>
-          </div>
-        </article>
-
-        <article class="card">
-          <img src="assets/img/lavandina.png" alt="Botella de lavandina">
-          <div class="card__body">
-            <span class="card__tag">Desinfección</span>
-            <h3>Lavandina</h3>
-            <p>Desinfecta baños, pisos y superficies. Ideal para la limpieza profunda.</p>
-            <p class="card__price">$ 1.800</p>
-            <button class="btn btn--small" type="button">Agregar al carrito</button>
-          </div>
-        </article>
-
-        <article class="card">
-          <img src="assets/img/piso.png" alt="Botella de limpiador de pisos">
-          <div class="card__body">
-            <span class="card__tag">Hogar</span>
-            <h3>Limpiador de pisos</h3>
-            <p>Deja los pisos brillantes y con una fragancia fresca que dura.</p>
-            <p class="card__price">$ 2.200</p>
-            <button class="btn btn--small" type="button">Agregar al carrito</button>
-          </div>
-        </article>
-
-        <article class="card">
-          <img src="assets/img/desengrasante.png" alt="Botella de desengrasante">
-          <div class="card__body">
-            <span class="card__tag">Cocina</span>
-            <h3>Desengrasante</h3>
-            <p>Para hornos, anafes y campanas. Actúa rápido sobre la grasa pegada.</p>
-            <p class="card__price">$ 3.100</p>
-            <button class="btn btn--small" type="button">Agregar al carrito</button>
-          </div>
-        </article>
-      </div>
+      <p class="productos__estado" id="productos-estado" role="status" aria-live="polite"></p>
+      <div class="cards" id="lista-productos"></div>
     </section>
 
-    <section class="resenas" id="resenas">
-      <h2>Lo que dicen nuestros clientes</h2>
+    <section class="resenas" id="resenas" aria-labelledby="titulo-resenas">
+      <h2 class="section-title" id="titulo-resenas">Lo que dicen nuestros clientes</h2>
 
       <div class="resenas__grid">
         <blockquote class="review review--destacada">
@@ -119,23 +119,33 @@
       </div>
     </section>
 
-    <section class="contacto" id="contacto">
+    <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
       <div class="contacto__info">
-        <h2>Contactanos</h2>
+        <h2 class="section-title" id="titulo-contacto">Contactanos</h2>
         <p>¿Querés hacer un pedido o tenés una consulta? Escribinos y te respondemos a la brevedad.</p>
       </div>
 
-      <form class="form" action="https://formspree.io/f/mdeagpyd" method="POST">
-        <label for="nombre">Nombre</label>
-        <input type="text" id="nombre" name="nombre" required>
+      <form class="form" id="form-contacto" action="https://formspree.io/f/mdeagpyd" method="POST" novalidate>
+        <div class="mb-3">
+          <label for="nombre" class="form-label">Nombre</label>
+          <input type="text" class="form-control" id="nombre" name="nombre" autocomplete="name" required aria-describedby="nombre-error">
+          <div class="invalid-feedback" id="nombre-error">Ingresá tu nombre (mínimo 2 letras).</div>
+        </div>
 
-        <label for="email">Correo electrónico</label>
-        <input type="email" id="email" name="email" required>
+        <div class="mb-3">
+          <label for="email" class="form-label">Correo electrónico</label>
+          <input type="email" class="form-control" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+          <div class="invalid-feedback" id="email-error">Ingresá un correo válido, por ejemplo nombre@correo.com.</div>
+        </div>
 
-        <label for="mensaje">Mensaje</label>
-        <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+        <div class="mb-3">
+          <label for="mensaje" class="form-label">Mensaje</label>
+          <textarea class="form-control" id="mensaje" name="mensaje" rows="5" required aria-describedby="mensaje-error"></textarea>
+          <div class="invalid-feedback" id="mensaje-error">Escribí tu mensaje (mínimo 10 caracteres).</div>
+        </div>
 
-        <button class="btn" type="submit">Enviar mensaje</button>
+        <button class="btn btn-liam" type="submit" id="form-boton">Enviar mensaje</button>
+        <div id="form-estado" role="status" aria-live="polite"></div>
       </form>
     </section>
   </main>
@@ -145,21 +155,60 @@
     <p>&copy; 2026 Lo de Liam. Todos los derechos reservados.</p>
     <p>Gonzalo Stirn - Talento Tech</p>
   </footer>
-<script>
-  const toggle = document.getElementById("nav-toggle");
-  const menu = document.getElementById("nav-menu");
 
-  toggle.addEventListener("click", () => {
-    const abierto = menu.classList.toggle("nav--open");
-    toggle.setAttribute("aria-expanded", abierto);
-  });
+  <!-- Carrito de compras -->
+  <aside class="offcanvas offcanvas-end" tabindex="-1" id="carrito" aria-labelledby="carrito-titulo">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h4" id="carrito-titulo">Tu carrito</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar carrito"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <p id="carrito-vacio">Tu carrito está vacío. ¡Sumá productos desde la sección Productos!</p>
+      <ul class="carrito-lista" id="carrito-lista"></ul>
 
-  menu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      menu.classList.remove("nav--open");
-      toggle.setAttribute("aria-expanded", "false");
-    });
-  });
-</script>
+      <div class="carrito-pie mt-auto">
+        <p class="carrito-total">
+          <span>Total</span>
+          <strong id="carrito-total">$ 0</strong>
+        </p>
+        <div class="d-grid gap-2">
+          <button type="button" class="btn btn-liam" id="btn-comprar" disabled>Finalizar compra</button>
+          <button type="button" class="btn btn-outline-secondary" id="btn-vaciar" disabled>Vaciar carrito</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Confirmación de compra (simulada) -->
+  <div class="modal fade" id="modal-compra" tabindex="-1" aria-labelledby="modal-compra-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h4" id="modal-compra-titulo">¡Gracias por tu compra!</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p id="modal-compra-detalle"></p>
+          <p class="mb-0">Esta es una compra simulada: no se realizó ningún cobro.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-liam" data-bs-dismiss="modal">Seguir mirando</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aviso al agregar productos -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast toast-liam" id="toast-carrito" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toast-texto"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar aviso"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

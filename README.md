@@ -1,22 +1,35 @@
 # Lo de Liam
 
-Sitio web de **Lo de Liam**, un emprendimiento familiar de productos de limpieza. La página presenta el catálogo, las reseñas de clientes y un formulario de contacto para consultas y pedidos.
+Sitio web de **Lo de Liam**, un emprendimiento familiar de productos de limpieza. Es un e-commerce sencillo: muestra el catálogo (cargado desde un archivo JSON con `fetch`), permite armar un carrito de compras, leer reseñas y contactar al negocio.
 
-Pre-entrega del proyecto de Front End (Talento Tech).
+Proyecto final de Front End (Talento Tech).
 
-## Contenido
+**Sitio publicado:** https://gonzalostirnqa.github.io/TrabajoPracticoFrontEndTalentoTech/
 
-- `index.html`: estructura semántica (`header`, `nav`, `main`, `section`, `footer`).
-- `styles.css`: estilos, fuentes de Google Fonts (Baloo 2 y Nunito), Flexbox, Grid y media queries.
-- `assets/img/`: logo e imágenes de los productos.
+## Tecnologías
 
-## Secciones
+- **HTML5 semántico**: `header`, `nav`, `main`, `section`, `footer`.
+- **CSS** (`styles.css`) + **Bootstrap 5**: navbar responsive, panel del carrito (offcanvas), modal, avisos (toast) y estilos de formulario.
+- **Flexbox** para las cards de productos y **Grid** para las reseñas. Media queries en la sección de contacto.
+- **JavaScript** (`script.js`):
+  - `fetch` para cargar los productos desde `productos.json` y mostrarlos como cards.
+  - Carrito de compras con `localStorage`: agregar, cambiar cantidades, eliminar, vaciar, contador y total en tiempo real. El carrito se mantiene al recargar o cerrar la página.
+  - Compra simulada (no se realiza ningún cobro).
+  - Validación del formulario de contacto (campos requeridos y formato de correo).
+- **Formspree** para el envío del formulario de contacto.
+- **SEO y accesibilidad**: metaetiquetas (description, Open Graph, canonical), `alt` en las imágenes, enlace para saltar al contenido, etiquetas ARIA, foco visible y navegación completa con teclado.
 
-- **Inicio**: presentación del negocio con fondo en degradado.
-- **Productos**: cards responsivas con Flexbox.
-- **Reseñas**: opiniones de clientes con CSS Grid.
-- **Contacto**: formulario conectado a Formspree, adaptable con media queries.
+## Estructura
 
-## Sitio publicado
+```
+├── index.html
+├── styles.css
+├── script.js
+├── productos.json
+├── README.md
+└── assets/img/   (logo e imágenes de productos)
+```
 
-Ver en GitHub Pages: https://gonzalostirnqa.github.io/TrabajoPracticoFrontEndTalentoTech/
+## Cómo probarlo en tu computadora
+
+Como la página usa `fetch`, no funciona abriendo `index.html` con doble clic. Hay que servirla con un servidor local, por ejemplo con la extensión **Live Server** de VS Code, o verla directamente en GitHub Pages.

@@ -1,21 +1,19 @@
 /* ===== Variables ===== */
 :root {
   --teal: #2fa08a;
+  --teal-btn: #1f7d6b;      /* versión más oscura para texto y botones (mejor contraste) */
   --teal-light: #5bbfa7;
   --teal-dark: #14473f;
   --mint: #e8f7f2;
   --white: #ffffff;
-  --sun: #f2b84b;
   --radius: 18px;
   --shadow: 0 6px 18px rgba(20, 71, 63, 0.12);
 }
 
 /* ===== Base ===== */
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 70px;
 }
 
 body {
@@ -25,87 +23,90 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   font-family: "Baloo 2", cursive;
   line-height: 1.15;
 }
 
-h2 {
+img { max-width: 100%; }
+
+.section-title {
   font-size: 2.2rem;
-  color: var(--teal);
+  color: var(--teal-btn);
   text-align: center;
   margin-bottom: 0.5rem;
 }
 
-img { max-width: 100%; display: block; }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 3px solid var(--sun);
+  outline: 3px solid var(--teal-dark);
   outline-offset: 2px;
+}
+
+main:focus { outline: none; }
+
+.skip-link:focus {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2000;
+  padding: 0.5rem 1rem;
+  background-color: var(--white);
+  color: var(--teal-dark);
+  border-radius: 8px;
+}
+
+/* ===== Botón de la marca (sobre Bootstrap) ===== */
+.btn-liam {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--teal-btn);
+  --bs-btn-border-color: var(--teal-btn);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--teal-dark);
+  --bs-btn-hover-border-color: var(--teal-dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--teal-dark);
+  --bs-btn-active-border-color: var(--teal-dark);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--teal-btn);
+  --bs-btn-disabled-border-color: var(--teal-btn);
+  --bs-btn-focus-shadow-rgb: 31, 125, 107;
+  --bs-btn-border-radius: 999px;
+  font-weight: 700;
 }
 
 /* ===== Header y navegación ===== */
 .header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.5rem 2rem;
   background-color: var(--white);
   border-bottom: 4px solid var(--teal-light);
-  position: sticky;
-  top: 0;
-  z-index: 10;
 }
 
-.header__logo img { height: 70px; width: auto; }
+.header .navbar { padding: 0.4rem 0; }
+.header .navbar-brand { margin: 0; padding: 0; }
+.header .navbar-brand img { height: 60px; width: auto; }
 
-.nav__list {
-  list-style: none;
+.navbar-acciones {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
 }
 
-.nav__list a {
-  display: block;
+.header .navbar-toggler { border-color: var(--teal-btn); }
+
+.header .navbar-nav .nav-link {
   padding: 0.5rem 1rem;
   border-radius: 999px;
   color: var(--teal-dark);
   font-weight: 700;
-  text-decoration: none;
   transition: background-color 0.2s, color 0.2s;
 }
 
-.nav__list a:hover { background-color: var(--teal); color: var(--white); }
-
-.nav__toggle {
-  display: none;
-  background: none;
-  border: 2px solid var(--teal);
-  border-radius: 12px;
-  color: var(--teal);
-  font-size: 1.6rem;
-  line-height: 1;
-  padding: 0.3rem 0.7rem;
-  cursor: pointer;
-}
-
-/* ===== Botones ===== */
-.btn {
-  display: inline-block;
-  padding: 0.8rem 1.8rem;
-  border: none;
-  border-radius: 999px;
-  background-color: var(--teal);
+.header .navbar-nav .nav-link:hover,
+.header .navbar-nav .nav-link:focus-visible {
+  background-color: var(--teal-btn);
   color: var(--white);
-  font-family: "Nunito", sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s, transform 0.2s;
 }
 
-.btn:hover { background-color: var(--teal-dark); transform: translateY(-2px); }
-.btn--small { padding: 0.5rem 1.2rem; font-size: 0.9rem; }
+#carrito-contador { color: var(--teal-dark); }
 
 /* ===== Hero (background con degradado) ===== */
 .hero {
@@ -113,23 +114,26 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   align-items: center;
   justify-content: center;
   gap: 3rem;
-  padding: 4rem 2rem;
+  padding: 4rem 1.5rem;
   background: linear-gradient(135deg, var(--mint) 0%, #bfe8dc 55%, var(--teal-light) 100%);
 }
 
 .hero__text { max-width: 480px; }
 .hero__text h1 { font-size: 3rem; color: var(--teal-dark); margin-bottom: 1rem; }
 .hero__text p { font-size: 1.15rem; margin-bottom: 1.5rem; }
+
 .hero__img {
   width: 320px;
+  height: auto;
   border-radius: 50%;
   background-color: var(--white);
   box-shadow: var(--shadow);
 }
 
 /* ===== Productos (Flexbox) ===== */
-.productos { padding: 4rem 2rem; }
+.productos { padding: 4rem 1.5rem; }
 .section__intro { text-align: center; margin-bottom: 2.5rem; }
+.productos__estado { text-align: center; min-height: 1.5rem; }
 
 .cards {
   display: flex;
@@ -140,7 +144,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   margin: 0 auto;
 }
 
-.card {
+.producto {
   flex: 1 1 250px;
   max-width: 280px;
   display: flex;
@@ -152,7 +156,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   overflow: hidden;
 }
 
-.card__body {
+.producto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.producto__body {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -161,22 +172,29 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   padding: 1.2rem;
 }
 
-.card__price { margin-top: auto; }
+.producto__body h3 { font-size: 1.4rem; margin: 0; }
+.producto__body p { margin: 0; }
 
-.card__tag {
+.producto__tag {
   padding: 0.1rem 0.8rem;
   border-radius: 999px;
   background-color: var(--mint);
-  color: var(--teal);
+  color: var(--teal-btn);
   font-size: 0.85rem;
   font-weight: 700;
 }
 
-.card h3 { font-size: 1.4rem; }
-.card__price { font-family: "Baloo 2", cursive; font-size: 1.5rem; font-weight: 800; color: var(--teal); }
+/* El precio (y el botón) siempre quedan al fondo, alineados entre cards */
+.producto__precio {
+  margin-top: auto !important;
+  font-family: "Baloo 2", cursive;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--teal-btn);
+}
 
 /* ===== Reseñas (Grid) ===== */
-.resenas { padding: 4rem 2rem; background-color: var(--mint); }
+.resenas { padding: 4rem 1.5rem; background-color: var(--mint); }
 
 .resenas__grid {
   display: grid;
@@ -191,6 +209,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   flex-direction: column;
   justify-content: space-between;
   gap: 1rem;
+  margin: 0;
   padding: 1.5rem;
   background-color: var(--white);
   border-left: 6px solid var(--teal-light);
@@ -198,13 +217,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   box-shadow: var(--shadow);
 }
 
-.review footer { font-weight: 700; color: var(--teal); }
+.review p { margin: 0; }
+.review footer { font-weight: 700; color: var(--teal-btn); }
 
 .review--destacada {
   grid-column: span 2;
-  background-color: var(--teal);
+  background-color: var(--teal-btn);
   color: var(--white);
-  border-left-color: var(--sun);
+  border-left-color: #ffe08a;
   font-size: 1.2rem;
 }
 
@@ -216,35 +236,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   align-items: flex-start;
   justify-content: center;
   gap: 3rem;
-  padding: 4rem 2rem;
+  padding: 4rem 1.5rem;
   max-width: 1000px;
   margin: 0 auto;
 }
 
 .contacto__info { flex: 1; }
-.contacto__info h2 { text-align: left; }
+.contacto__info .section-title { text-align: left; }
 
 .form {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
   padding: 2rem;
   background-color: var(--mint);
   border-radius: var(--radius);
 }
 
-.form label { font-weight: 700; }
-
-.form input, .form textarea {
-  padding: 0.7rem 1rem;
-  border: 2px solid var(--teal-light);
-  border-radius: 12px;
-  font-family: "Nunito", sans-serif;
-  font-size: 1rem;
-}
-
-.form .btn { margin-top: 1rem; align-self: flex-start; }
+.form .form-control { border: 2px solid var(--teal-light); border-radius: 12px; }
+.form .form-label { font-weight: 700; }
 
 /* ===== Footer ===== */
 .footer {
@@ -254,40 +262,115 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--white);
 }
 
+.footer p { margin: 0; }
+
 .footer__logo {
   height: 80px;
+  width: auto;
   margin: 0 auto 1rem;
   padding: 0.3rem 1rem;
   background-color: var(--white);
   border-radius: var(--radius);
 }
 
+/* ===== Carrito (panel lateral) ===== */
+.carrito-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.carrito-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--mint);
+}
+
+.carrito-item img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 12px;
+  background-color: var(--mint);
+}
+
+.carrito-item p { margin: 0; }
+.carrito-item__nombre { font-weight: 700; }
+.carrito-item__precio { font-size: 0.9rem; color: #4a635d; }
+
+.carrito-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.3rem;
+}
+
+.carrito-cantidad input { width: 60px; text-align: center; }
+
+.carrito-item__lado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  text-align: right;
+}
+
+.carrito-pie { padding-top: 1rem; }
+
+.carrito-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 1rem;
+  font-family: "Baloo 2", cursive;
+  font-size: 1.4rem;
+}
+
+/* ===== Avisos (toast) ===== */
+.toast-liam { background-color: var(--teal-btn); color: var(--white); }
+
 /* ===== Media Queries ===== */
 @media (max-width: 900px) {
   .resenas__grid { grid-template-columns: repeat(2, 1fr); }
-  .review--destacada { grid-column: span 2; }
   .hero { flex-direction: column-reverse; text-align: center; }
   .hero__img { width: 220px; }
 }
 
+/* Celular: el menú se despliega como una capa sobre el contenido */
+@media (max-width: 767.98px) {
+  .header .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--white);
+    border-bottom: 4px solid var(--teal-light);
+    box-shadow: var(--shadow);
+  }
+
+  .header .navbar-nav { padding: 0.5rem 1rem; text-align: center; }
+}
+
 @media (max-width: 700px) {
-  .header { flex-wrap: wrap; padding: 0.5rem 1rem; }
-  .header__logo img { height: 56px; }
-  .nav__toggle { display: block; }
-  .nav { display: none; width: 100%; }
-  .nav--open { display: block; }
-  .nav__list { flex-direction: column; text-align: center; padding: 0.5rem 0; }
-  html { scroll-padding-top: 80px; }
   .hero__text h1 { font-size: 2.2rem; }
 
   .contacto { flex-direction: column; gap: 1.5rem; }
-  .contacto__info h2 { text-align: center; }
   .contacto__info { text-align: center; }
+  .contacto__info .section-title { text-align: center; }
   .form { width: 100%; padding: 1.2rem; }
 }
 
 @media (max-width: 560px) {
   .resenas__grid { grid-template-columns: 1fr; }
   .review--destacada { grid-column: span 1; }
-  .card { max-width: 100%; }
+  .producto { max-width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

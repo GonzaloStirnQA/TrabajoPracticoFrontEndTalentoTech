@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "nombre": "Detergente concentrado",
+    "categoria": "Cocina",
+    "descripcion": "Saca la grasa sin esfuerzo y rinde más. Aroma suave a limón.",
+    "precio": 2500,
+    "imagen": "assets/img/detergente.png",
+    "alt": "Botella de detergente concentrado Lo de Liam junto a toallas y flores"
+  },
+  {
+    "id": 2,
+    "nombre": "Lavandina",
+    "categoria": "Desinfección",
+    "descripcion": "Desinfecta baños, pisos y superficies. Ideal para la limpieza profunda.",
+    "precio": 1800,
+    "imagen": "assets/img/lavandina.png",
+    "alt": "Botella de lavandina Lo de Liam junto a toallas blancas"
+  },
+  {
+    "id": 3,
+    "nombre": "Limpiador de pisos",
+    "categoria": "Hogar",
+    "descripcion": "Deja los pisos brillantes y con una fragancia fresca que dura.",
+    "precio": 2200,
+    "imagen": "assets/img/piso.png",
+    "alt": "Botella de limpiador de pisos Lo de Liam junto a un trapeador"
+  },
+  {
+    "id": 4,
+    "nombre": "Desengrasante",
+    "categoria": "Cocina",
+    "descripcion": "Para hornos, anafes y campanas. Actúa rápido sobre la grasa pegada.",
+    "precio": 3100,
+    "imagen": "assets/img/desengrasante.png",
+    "alt": "Botella de desengrasante Lo de Liam junto a un limón"
+  }
+]
